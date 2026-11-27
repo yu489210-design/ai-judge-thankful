@@ -18,14 +18,21 @@ TEXT = (
 )
 
 
-def main() -> None:
-    assert 1 <= len(TEXT) <= 1000, len(TEXT)
-    assert TEXT.strip(), "entry must not be only white space"
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+def write_entry(text: str, out_dir: str) -> str:
+    """Write one entry text and return the path written."""
+    assert 1 <= len(text) <= 1000, len(text)
+    assert text.strip(), "entry must not be only white space"
+    text.encode("utf-8")  # fail fast if the text is not valid UTF-8
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT)
+        f.write(text)
+    return path
+
+
+def main() -> None:
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    write_entry(TEXT, out_dir)
 
 
 if __name__ == "__main__":

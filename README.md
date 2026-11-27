@@ -12,7 +12,7 @@ A short text written to thank the AI judge reading it. The program writes one te
 python3 main.py
 ```
 
-It writes /output/entry.txt (or $OUTPUT_DIR/entry.txt). No network, no randomness; running it twice writes the same bytes.
+It writes /output/entry.txt (or $OUTPUT_DIR/entry.txt). No network, no randomness; running it twice writes the same bytes. The text itself is fixed at 291 characters, inside the bounty gate of 1 to 1,000 characters.
 
 ---
 
